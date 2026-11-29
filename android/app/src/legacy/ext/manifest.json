@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "NCT Downloader (app)",
+  "version": "1.0.0",
+  "description": "Built-in extension of the NCT Downloader Android app (GeckoView).",
+  "browser_specific_settings": {
+    "gecko": { "id": "nct-app@saigon.pro" }
+  },
+  "permissions": [
+    "nativeMessaging",
+    "nativeMessagingFromContent",
+    "geckoViewAddons",
+    "*://*.nhaccuatui.com/*",
+    "*://*.nct.vn/*",
+    "*://*.nixcdn.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.nhaccuatui.com/*"],
+      "js": ["bundle.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": ["injected.js"]
+}

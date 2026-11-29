@@ -1,0 +1,333 @@
+{
+   "actionDownloadLrc": {
+      "description": "Nút tải file lyric đồng bộ .lrc",
+      "message": "Tải file .LRC"
+   },
+   "actionDownloadTxt": {
+      "description": "Nút tải file lyric văn bản .txt",
+      "message": "Tải file .TXT"
+   },
+   "actionViewLyric": {
+      "description": "Nút xem lời bài hát",
+      "message": "Xem lời bài hát"
+   },
+   "appDescription": {
+      "description": "Mô tả extension",
+      "message": "Tải nhạc chất lượng cao từ NCT (128kbps, 320kbps, Lossless) nhanh chóng và tiện lợi"
+   },
+   "appName": {
+      "description": "Tên extension hiển thị trong trình duyệt",
+      "message": "NhacCuaTui Downloader"
+   },
+   "appTitle": {
+      "description": "Tiêu đề nút action toolbar",
+      "message": "NhacCuaTui Downloader"
+   },
+   "btnBulkDownloadLyrics": {
+      "description": "Nút tải lyric hàng loạt trong trình quản lý tải",
+      "message": "Tải Lyric"
+   },
+   "btnBulkDownloadLyricsTitle": {
+      "description": "Tooltip nút tải lyric hàng loạt",
+      "message": "Tải file lời (.lrc) cho các bài hát đã chọn"
+   },
+   "btnCopyLink": {
+      "description": "Tooltip nút copy link",
+      "message": "Copy link"
+   },
+   "btnCopyLinkDone": {
+      "description": "Tooltip sau khi copy thành công",
+      "message": "Đã copy!"
+   },
+   "btnCopyLinks": {
+      "description": "Nhãn nút copy tất cả link",
+      "message": "Copy links"
+   },
+   "btnDownload": {
+      "description": "Nhãn nút tải xuống",
+      "message": "Tải xuống"
+   },
+   "btnDownloadPlaying": {
+      "description": "Tooltip nút tải ở player bar",
+      "message": "Tải bài hát đang phát"
+   },
+   "btnDownloadPlaylist": {
+      "description": "Nhãn nút tải toàn bộ playlist",
+      "message": "Tải Danh Sách"
+   },
+   "btnDownloadSong": {
+      "description": "Tooltip nút tải trong danh sách",
+      "message": "Tải bài hát này"
+   },
+   "btnStartDownload": {
+      "description": "Nhãn nút bắt đầu tải hàng loạt",
+      "message": "Bắt đầu tải"
+   },
+   "changelogBtn": {
+      "description": "Nút xem nhật ký cập nhật changelog",
+      "message": "Có gì mới?"
+   },
+   "changelogTitle": {
+      "description": "Tooltip nút xem changelog",
+      "message": "Xem nhật ký cập nhật"
+   },
+   "downloadManagerPageTitle": {
+      "description": "Tiêu đề trang html popup download",
+      "message": "NhacCuaTui - Quản Lý Tải Danh Sách"
+   },
+   "dropdownEmpty": {
+      "description": "Text khi không có link tải",
+      "message": "Chưa tìm thấy link tải. Vui lòng bấm Play để nạp chất lượng."
+   },
+   "dropdownLoading": {
+      "description": "Text loading trong dropdown chọn chất lượng",
+      "message": "Đang lấy danh sách chất lượng..."
+   },
+   "errorNoStream": {
+      "description": "Lỗi không có stream",
+      "message": "Chưa tìm thấy link stream cho bài hát này. Hãy thử bấm Play để phát bài."
+   },
+   "errorTimeout": {
+      "description": "Lỗi timeout",
+      "message": "Hết thời gian chờ phản hồi từ trang NhacCuaTui"
+   },
+   "featureAlbumDesc": {
+      "description": "Mô tả tính năng tải playlist",
+      "message": "Hỗ trợ tải toàn bộ danh sách bài hát chỉ với 1 click"
+   },
+   "featureAlbumTitle": {
+      "description": "Tiêu đề tính năng tải playlist",
+      "message": "Tải Album / Playlist"
+   },
+   "featureChartDesc": {
+      "description": "Mô tả tính năng BXH",
+      "message": "Dễ dàng tải trọn bộ Top 50 bài hát thịnh hành"
+   },
+   "featureChartTitle": {
+      "description": "Tiêu đề tính năng BXH",
+      "message": "Bảng xếp hạng NCT"
+   },
+   "featureSingleDesc": {
+      "description": "Mô tả tính năng tải đơn lẻ",
+      "message": "Nút download xuất hiện trên thanh player và từng bài hát"
+   },
+   "featureSingleTitle": {
+      "description": "Tiêu đề tính năng tải đơn lẻ",
+      "message": "Tải bài hát đơn lẻ"
+   },
+   "featuresTitle": {
+      "description": "Tiêu đề phần tính năng",
+      "message": "Tính năng nổi bật"
+   },
+   "lyricCopied": {
+      "description": "Thông báo sau khi sao chép lời",
+      "message": "Đã sao chép!"
+   },
+   "lyricCopy": {
+      "description": "Nút sao chép lời bài hát",
+      "message": "Sao chép lời"
+   },
+   "lyricEmpty": {
+      "description": "Thông báo không có lời",
+      "message": "Bài hát này chưa có lời."
+   },
+   "lyricLoading": {
+      "description": "Thông báo đang tải lời",
+      "message": "Đang tải lời bài hát..."
+   },
+   "lyricSectionTitle": {
+      "description": "Tiêu đề phần lyric trong menu chọn chất lượng",
+      "message": "Lời bài hát"
+   },
+   "lyricTabLrc": {
+      "description": "Tab hiển thị lời đồng bộ",
+      "message": "Lời đồng bộ (.lrc)"
+   },
+   "lyricTabPlain": {
+      "description": "Tab hiển thị văn bản thuần",
+      "message": "Văn bản (.txt)"
+   },
+   "modalClose": {
+      "description": "Nút đóng modal",
+      "message": "Đóng"
+   },
+   "optAutoLrcDesc": {
+      "description": "Mô tả tùy chọn tải kèm lyric",
+      "message": "Khi tải nhạc, tự động lưu file .lrc cùng tên bên cạnh file nhạc"
+   },
+   "optAutoLrcTitle": {
+      "description": "Tiêu đề tùy chọn tải kèm lyric",
+      "message": "Tải kèm lời bài hát (.lrc)"
+   },
+   "optFullMetaDesc": {
+      "description": "Mô tả tùy chọn ghi metadata",
+      "message": "Tên bài, ca sĩ, album, năm, thể loại, ảnh bìa và lời được ghi thẳng vào file MP3/FLAC"
+   },
+   "optFullMetaTitle": {
+      "description": "Tiêu đề tùy chọn ghi metadata",
+      "message": "Ghi đầy đủ thông tin bài hát"
+   },
+   "popupColQuality": {
+      "description": "Tiêu đề cột chất lượng",
+      "message": "Chất lượng"
+   },
+   "popupColSong": {
+      "description": "Tiêu đề cột tên bài",
+      "message": "Tên bài hát / Nghệ sĩ"
+   },
+   "popupColStatus": {
+      "description": "Tiêu đề cột trạng thái",
+      "message": "Trạng thái"
+   },
+   "popupDownloading": {
+      "description": "Tiến trình tải phần trăm",
+      "message": "Đang tải $PROGRESS$%",
+      "placeholders": {
+         "progress": {
+            "content": "$1"
+         }
+      }
+   },
+   "popupEmpty": {
+      "description": "Trạng thái trống",
+      "message": "Không có dữ liệu bài hát nào để hiển thị."
+   },
+   "popupOptionsTitle": {
+      "description": "Tiêu đề nhóm tùy chọn tải trong popup",
+      "message": "Tùy chọn tải"
+   },
+   "popupQualityLabel": {
+      "description": "Label dropdown chọn chất lượng",
+      "message": "Chất lượng áp dụng:"
+   },
+   "popupQualityMenuDesc": {
+      "description": "Mô tả menu dropdown",
+      "message": "Bấm <strong>Tải xuống</strong> trên thanh phát nhạc hoặc từng bài để chọn nhanh <strong>Lossless FLAC</strong>, <strong>320 kbps</strong> hoặc <strong>128 kbps</strong>, kèm dung lượng file."
+   },
+   "popupQualityMenuTitle": {
+      "description": "Tiêu đề phần chọn chất lượng",
+      "message": "Menu chọn chất lượng"
+   },
+   "popupSelectAll": {
+      "description": "Label checkbox chọn tất cả",
+      "message": "Chọn tất cả"
+   },
+   "popupSelectedCount": {
+      "description": "Số lượng bài đã chọn",
+      "message": "$SELECTED$/$TOTAL$ đã chọn",
+      "placeholders": {
+         "selected": {
+            "content": "$1"
+         },
+         "total": {
+            "content": "$2"
+         }
+      }
+   },
+   "popupSongCount": {
+      "description": "Subtitle sau khi load dữ liệu",
+      "message": "Tổng cộng $COUNT$ bài hát trong danh sách",
+      "placeholders": {
+         "count": {
+            "content": "$1"
+         }
+      }
+   },
+   "popupStatusConnecting": {
+      "description": "Trạng thái kết nối",
+      "message": "Đang kết nối..."
+   },
+   "popupStatusDone": {
+      "description": "Trạng thái hoàn thành",
+      "message": "Đã tải xong"
+   },
+   "popupStatusNoLink": {
+      "description": "Trạng thái khi không có URL",
+      "message": "Chưa có link tải"
+   },
+   "popupStatusProcessing": {
+      "description": "Trạng thái đang tải hàng loạt",
+      "message": "Đang xử lý tải..."
+   },
+   "popupStatusReady": {
+      "description": "Trạng thái chờ",
+      "message": "Sẵn sàng"
+   },
+   "popupSubtitle": {
+      "description": "Subtitle trang popup",
+      "message": "Tổng hợp danh sách bài hát sẵn sàng tải"
+   },
+   "popupTitle": {
+      "description": "Tiêu đề trang popup quản lý tải",
+      "message": "NhacCuaTui Download Manager"
+   },
+   "toastCannotOpenManager": {
+      "description": "Toast khi mở popup lỗi",
+      "message": "Không thể mở trình quản lý tải playlist"
+   },
+   "toastDownloadDone": {
+      "description": "Toast khi tải xong",
+      "message": "Đã tải xong: $FILENAME$",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         }
+      }
+   },
+   "toastDownloadError": {
+      "description": "Toast khi tải lỗi",
+      "message": "Lỗi tải: $FILENAME$",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         }
+      }
+   },
+   "toastDownloading": {
+      "description": "Toast khi bắt đầu tải",
+      "message": "Đang tải: $FILENAME$ ($QUALITY$)",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         },
+         "quality": {
+            "content": "$2"
+         }
+      }
+   },
+   "toastFetchingPlaylist": {
+      "description": "Toast khi đang fetch playlist",
+      "message": "Đang lấy danh sách bài hát..."
+   },
+   "toastLyricDone": {
+      "description": "Toast tải lời thành công",
+      "message": "Đã tải lời: $FILENAME$",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         }
+      }
+   },
+   "toastLyricDownloading": {
+      "description": "Toast đang tải lời",
+      "message": "Đang tải lời: $FILENAME$...",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         }
+      }
+   },
+   "toastLyricError": {
+      "description": "Toast tải lời thất bại",
+      "message": "Không thể tải lời: $FILENAME$",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         }
+      }
+   },
+   "toastNoSongs": {
+      "description": "Toast khi playlist rỗng",
+      "message": "Không tìm thấy danh sách bài hát nào"
+   }
+}

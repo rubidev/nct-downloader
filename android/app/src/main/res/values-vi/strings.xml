@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_full_meta">Ghi đầy đủ thông tin bài hát</string>
+    <string name="menu_auto_lrc">Tải kèm lời (.lrc)</string>
+    <string name="menu_downloads">Mở thư mục đã tải</string>
+    <string name="menu_home">Trang chủ NCT</string>
+    <string name="menu_reload">Tải lại trang</string>
+    <string name="saved_to">Đã lưu: %1$s</string>
+    <string name="save_folder_hint">File được lưu trong Download/NCT Downloader</string>
+    <string name="fallback_download">Đang tải bằng trình tải của Android: %1$s</string>
+    <string name="confirm_ok">Tải</string>
+    <string name="confirm_cancel">Hủy</string>
+    <string name="permission_needed">Cần quyền bộ nhớ để lưu nhạc vào thư mục Download.</string>
+    <string name="unsupported_title">Thiết bị chưa hỗ trợ</string>
+    <string name="unsupported_old_android">Trang NhacCuaTui cần trình duyệt nhúng (WebView) đời mới, nhưng Android %1$s chỉ có WebView phiên bản %2$s và không thể cập nhật. Hãy dùng máy Android 5.0 trở lên.</string>
+    <string name="unsupported_update_webview">Trình duyệt nhúng (Android System WebView) trên máy đang là phiên bản %1$s, quá cũ để mở NhacCuaTui (cần từ 80 trở lên). Hãy cập nhật Android System WebView rồi mở lại app.</string>
+    <string name="unsupported_no_webview">Không tìm thấy trình duyệt nhúng (Android System WebView) trên máy.</string>
+    <string name="unsupported_update_button">Cập nhật WebView</string>
+    <string name="storage_unavailable">Không tìm thấy bộ nhớ để lưu file (không có thẻ nhớ / bộ nhớ dùng chung).</string>
+</resources>

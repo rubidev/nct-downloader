@@ -1,0 +1,333 @@
+{
+   "actionDownloadLrc": {
+      "description": "Download synced .lrc file button",
+      "message": "Download .LRC"
+   },
+   "actionDownloadTxt": {
+      "description": "Download plain text .txt lyric button",
+      "message": "Download .TXT"
+   },
+   "actionViewLyric": {
+      "description": "View lyrics button",
+      "message": "View Lyrics"
+   },
+   "appDescription": {
+      "description": "Extension description",
+      "message": "Download high-quality music from NCT (128kbps, 320kbps, Lossless) quickly and easily"
+   },
+   "appName": {
+      "description": "Extension name shown in browser",
+      "message": "NhacCuaTui Downloader"
+   },
+   "appTitle": {
+      "description": "Toolbar action button title",
+      "message": "NhacCuaTui Downloader"
+   },
+   "btnBulkDownloadLyrics": {
+      "description": "Batch download lyrics button",
+      "message": "Download Lyrics"
+   },
+   "btnBulkDownloadLyricsTitle": {
+      "description": "Batch download lyrics tooltip",
+      "message": "Download synchronized lyric (.lrc) files for selected songs"
+   },
+   "btnCopyLink": {
+      "description": "Copy link button tooltip",
+      "message": "Copy link"
+   },
+   "btnCopyLinkDone": {
+      "description": "Tooltip after successful copy",
+      "message": "Copied!"
+   },
+   "btnCopyLinks": {
+      "description": "Copy all links button label",
+      "message": "Copy links"
+   },
+   "btnDownload": {
+      "description": "Download button label",
+      "message": "Download"
+   },
+   "btnDownloadPlaying": {
+      "description": "Tooltip for player bar download button",
+      "message": "Download playing song"
+   },
+   "btnDownloadPlaylist": {
+      "description": "Label for download whole playlist button",
+      "message": "Download Playlist"
+   },
+   "btnDownloadSong": {
+      "description": "Tooltip for list item download button",
+      "message": "Download this song"
+   },
+   "btnStartDownload": {
+      "description": "Batch download button label",
+      "message": "Start download"
+   },
+   "changelogBtn": {
+      "description": "Changelog button label",
+      "message": "What's new?"
+   },
+   "changelogTitle": {
+      "description": "Tooltip for changelog button",
+      "message": "View changelog & release notes"
+   },
+   "downloadManagerPageTitle": {
+      "description": "Download manager popup html title",
+      "message": "NhacCuaTui - Download Manager"
+   },
+   "dropdownEmpty": {
+      "description": "Text when no download link is available",
+      "message": "No download link found. Please press Play to load quality options."
+   },
+   "dropdownLoading": {
+      "description": "Loading text in quality dropdown",
+      "message": "Fetching available qualities..."
+   },
+   "errorNoStream": {
+      "description": "No stream error",
+      "message": "No stream link found for this song. Try pressing Play first."
+   },
+   "errorTimeout": {
+      "description": "Timeout error",
+      "message": "Timed out waiting for response from NhacCuaTui"
+   },
+   "featureAlbumDesc": {
+      "description": "Playlist download feature description",
+      "message": "Download entire song list with just 1 click"
+   },
+   "featureAlbumTitle": {
+      "description": "Playlist download feature title",
+      "message": "Album / Playlist Download"
+   },
+   "featureChartDesc": {
+      "description": "Chart feature description",
+      "message": "Easily download the full trending Top 50 songs"
+   },
+   "featureChartTitle": {
+      "description": "Chart feature title",
+      "message": "NCT Top Charts"
+   },
+   "featureSingleDesc": {
+      "description": "Single track download feature description",
+      "message": "Download button appears on player bar and each track"
+   },
+   "featureSingleTitle": {
+      "description": "Single track download feature title",
+      "message": "Single Track Download"
+   },
+   "featuresTitle": {
+      "description": "Features section title",
+      "message": "Key Features"
+   },
+   "lyricCopied": {
+      "description": "Copied lyrics toast",
+      "message": "Copied!"
+   },
+   "lyricCopy": {
+      "description": "Copy lyrics button",
+      "message": "Copy Lyrics"
+   },
+   "lyricEmpty": {
+      "description": "No lyrics message",
+      "message": "No lyrics available for this song."
+   },
+   "lyricLoading": {
+      "description": "Loading lyrics text",
+      "message": "Loading lyrics..."
+   },
+   "lyricSectionTitle": {
+      "description": "Lyric section title in quality picker",
+      "message": "Lyrics"
+   },
+   "lyricTabLrc": {
+      "description": "Synced lyrics tab",
+      "message": "Synced Lyrics (.lrc)"
+   },
+   "lyricTabPlain": {
+      "description": "Plain text tab",
+      "message": "Plain Text (.txt)"
+   },
+   "modalClose": {
+      "description": "Close modal button",
+      "message": "Close"
+   },
+   "optAutoLrcDesc": {
+      "description": "Auto-download lyric option description",
+      "message": "When downloading a song, also save a matching .lrc file next to it"
+   },
+   "optAutoLrcTitle": {
+      "description": "Auto-download lyric option title",
+      "message": "Also download lyrics (.lrc)"
+   },
+   "optFullMetaDesc": {
+      "description": "Full metadata option description",
+      "message": "Title, artist, album, year, genre, cover art and lyrics are embedded in the MP3/FLAC file"
+   },
+   "optFullMetaTitle": {
+      "description": "Full metadata option title",
+      "message": "Write full song metadata"
+   },
+   "popupColQuality": {
+      "description": "Quality column header",
+      "message": "Quality"
+   },
+   "popupColSong": {
+      "description": "Song column header",
+      "message": "Song / Artist"
+   },
+   "popupColStatus": {
+      "description": "Status column header",
+      "message": "Status"
+   },
+   "popupDownloading": {
+      "description": "Download progress percentage",
+      "message": "Downloading $PROGRESS$%",
+      "placeholders": {
+         "progress": {
+            "content": "$1"
+         }
+      }
+   },
+   "popupEmpty": {
+      "description": "Empty state",
+      "message": "No song data to display."
+   },
+   "popupOptionsTitle": {
+      "description": "Download options section title in popup",
+      "message": "Download options"
+   },
+   "popupQualityLabel": {
+      "description": "Quality dropdown label",
+      "message": "Apply quality:"
+   },
+   "popupQualityMenuDesc": {
+      "description": "Dropdown menu description",
+      "message": "Click <strong>Download</strong> on the player bar or any track to pick <strong>Lossless FLAC</strong>, <strong>320 kbps</strong> or <strong>128 kbps</strong>, with file sizes shown."
+   },
+   "popupQualityMenuTitle": {
+      "description": "Quality menu section title",
+      "message": "Quality picker menu"
+   },
+   "popupSelectAll": {
+      "description": "Select all checkbox label",
+      "message": "Select all"
+   },
+   "popupSelectedCount": {
+      "description": "Number of songs selected",
+      "message": "$SELECTED$/$TOTAL$ selected",
+      "placeholders": {
+         "selected": {
+            "content": "$1"
+         },
+         "total": {
+            "content": "$2"
+         }
+      }
+   },
+   "popupSongCount": {
+      "description": "Subtitle after loading data",
+      "message": "Total $COUNT$ songs in list",
+      "placeholders": {
+         "count": {
+            "content": "$1"
+         }
+      }
+   },
+   "popupStatusConnecting": {
+      "description": "Connecting status",
+      "message": "Connecting..."
+   },
+   "popupStatusDone": {
+      "description": "Completed status",
+      "message": "Downloaded"
+   },
+   "popupStatusNoLink": {
+      "description": "No URL status",
+      "message": "No download link"
+   },
+   "popupStatusProcessing": {
+      "description": "Batch downloading status",
+      "message": "Processing..."
+   },
+   "popupStatusReady": {
+      "description": "Waiting status",
+      "message": "Ready"
+   },
+   "popupSubtitle": {
+      "description": "Popup subtitle",
+      "message": "Songs ready to download"
+   },
+   "popupTitle": {
+      "description": "Popup page title",
+      "message": "NhacCuaTui Download Manager"
+   },
+   "toastCannotOpenManager": {
+      "description": "Toast when popup fails to open",
+      "message": "Cannot open playlist download manager"
+   },
+   "toastDownloadDone": {
+      "description": "Toast when download completes",
+      "message": "Downloaded: $FILENAME$",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         }
+      }
+   },
+   "toastDownloadError": {
+      "description": "Toast when download fails",
+      "message": "Download error: $FILENAME$",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         }
+      }
+   },
+   "toastDownloading": {
+      "description": "Toast when download starts",
+      "message": "Downloading: $FILENAME$ ($QUALITY$)",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         },
+         "quality": {
+            "content": "$2"
+         }
+      }
+   },
+   "toastFetchingPlaylist": {
+      "description": "Toast when fetching playlist",
+      "message": "Fetching song list..."
+   },
+   "toastLyricDone": {
+      "description": "Downloaded lyric toast",
+      "message": "Downloaded lyrics: $FILENAME$",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         }
+      }
+   },
+   "toastLyricDownloading": {
+      "description": "Downloading lyric toast",
+      "message": "Downloading lyrics: $FILENAME$...",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         }
+      }
+   },
+   "toastLyricError": {
+      "description": "Failed to download lyric toast",
+      "message": "Failed to download lyrics: $FILENAME$",
+      "placeholders": {
+         "filename": {
+            "content": "$1"
+         }
+      }
+   },
+   "toastNoSongs": {
+      "description": "Toast when playlist is empty",
+      "message": "No songs found in this playlist"
+   }
+}

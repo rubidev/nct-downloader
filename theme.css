@@ -1,0 +1,408 @@
+/* ========================================================
+   NCT Downloader — Material 3 design tokens (Chrome style)
+   Dùng chung cho popup, Download Manager và trang changelog.
+   Tự đổi sáng / tối theo hệ điều hành.
+   ======================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Màu — Light */
+  --md-primary: #0b57d0;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d3e3fd;
+  --md-on-primary-container: #041e49;
+  --md-secondary-container: #c2e7ff;
+  --md-on-secondary-container: #001d35;
+  --md-tertiary: #146c2e;
+  --md-tertiary-container: #c4eed0;
+  --md-on-tertiary-container: #072711;
+  --md-error: #b3261e;
+  --md-error-container: #f9dedc;
+  --md-on-error-container: #410e0b;
+  --md-warning-container: #ffdf99;
+  --md-on-warning-container: #251a00;
+
+  --md-surface: #ffffff;
+  --md-surface-dim: #f8fafd;
+  --md-surface-container-low: #f8fafd;
+  --md-surface-container: #f0f4f9;
+  --md-surface-container-high: #e9eef6;
+  --md-surface-container-highest: #dde3ea;
+  --md-on-surface: #1f1f1f;
+  --md-on-surface-variant: #444746;
+  --md-outline: #747775;
+  --md-outline-variant: #c4c7c5;
+  --md-inverse-surface: #303030;
+  --md-inverse-on-surface: #f2f2f2;
+  --md-scrim: rgba(0, 0, 0, 0.32);
+
+  /* Hình khối */
+  --md-shape-xs: 4px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 999px;
+
+  /* Đổ bóng */
+  --md-elev-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-elev-2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --md-elev-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+
+  /* Chữ */
+  --md-font: 'Google Sans Text', 'Google Sans', 'Segoe UI Variable Text', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --md-font-display: 'Google Sans', 'Segoe UI Variable Display', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --md-font-mono: 'Google Sans Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+
+  --md-motion: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-primary: #a8c7fa;
+    --md-on-primary: #062e6f;
+    --md-primary-container: #0842a0;
+    --md-on-primary-container: #d3e3fd;
+    --md-secondary-container: #004a77;
+    --md-on-secondary-container: #c2e7ff;
+    --md-tertiary: #6dd58c;
+    --md-tertiary-container: #0f5223;
+    --md-on-tertiary-container: #c4eed0;
+    --md-error: #f2b8b5;
+    --md-error-container: #8c1d18;
+    --md-on-error-container: #f9dedc;
+    --md-warning-container: #5c4300;
+    --md-on-warning-container: #ffdf99;
+
+    --md-surface: #1f1f1f;
+    --md-surface-dim: #131314;
+    --md-surface-container-low: #1b1b1b;
+    --md-surface-container: #282a2c;
+    --md-surface-container-high: #2f3133;
+    --md-surface-container-highest: #37393b;
+    --md-on-surface: #e3e3e3;
+    --md-on-surface-variant: #c4c7c5;
+    --md-outline: #8e918f;
+    --md-outline-variant: #444746;
+    --md-inverse-surface: #e3e3e3;
+    --md-inverse-on-surface: #303030;
+    --md-scrim: rgba(0, 0, 0, 0.6);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--md-on-surface);
+  background: var(--md-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--md-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.md-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+/* ---------- Nút (Buttons) ---------- */
+.md-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px;
+  border: none;
+  border-radius: var(--md-shape-full);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: box-shadow 0.2s var(--md-motion), background-color 0.2s var(--md-motion);
+}
+
+.md-btn .md-icon {
+  width: 18px;
+  height: 18px;
+  margin-left: -8px;
+}
+
+/* Lớp trạng thái hover/press theo chuẩn M3 */
+.md-btn::after,
+.md-icon-btn::after,
+.md-state::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s var(--md-motion);
+}
+
+.md-btn:hover::after,
+.md-icon-btn:hover::after,
+.md-state:hover::after {
+  opacity: 0.08;
+}
+
+.md-btn:active::after,
+.md-icon-btn:active::after,
+.md-state:active::after {
+  opacity: 0.12;
+}
+
+.md-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+  box-shadow: none;
+}
+
+.md-btn:disabled::after {
+  opacity: 0;
+}
+
+.md-btn-filled {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.md-btn-filled:hover:not(:disabled) {
+  box-shadow: var(--md-elev-1);
+}
+
+.md-btn-tonal {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.md-btn-outlined {
+  background: transparent;
+  color: var(--md-primary);
+  border: 1px solid var(--md-outline);
+}
+
+.md-btn-text {
+  background: transparent;
+  color: var(--md-primary);
+  padding: 0 12px;
+}
+
+.md-btn-text .md-icon {
+  margin-left: 0;
+}
+
+.md-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--md-shape-full);
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* ---------- Switch M3 ---------- */
+.md-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 32px;
+}
+
+.md-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.md-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+  border: 2px solid var(--md-outline);
+  transition: background-color 0.2s var(--md-motion), border-color 0.2s var(--md-motion);
+}
+
+.md-switch-thumb {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--md-outline);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s var(--md-motion);
+}
+
+.md-switch-thumb svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--md-on-primary-container);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.md-switch input:checked ~ .md-switch-track {
+  background: var(--md-primary);
+  border-color: var(--md-primary);
+}
+
+.md-switch input:checked ~ .md-switch-thumb {
+  left: 36px;
+  width: 24px;
+  height: 24px;
+  background: var(--md-on-primary);
+}
+
+.md-switch input:checked ~ .md-switch-thumb svg {
+  opacity: 1;
+}
+
+.md-switch input:active ~ .md-switch-thumb {
+  width: 28px;
+  height: 28px;
+}
+
+.md-switch input:focus-visible ~ .md-switch-track {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Chip ---------- */
+.md-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--md-shape-sm);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+  white-space: nowrap;
+}
+
+/* ---------- Thẻ & danh sách ---------- */
+.md-card {
+  background: var(--md-surface-container);
+  border-radius: var(--md-shape-lg);
+  overflow: hidden;
+}
+
+.md-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 10px 16px;
+}
+
+.md-list-item + .md-list-item {
+  border-top: 1px solid var(--md-outline-variant);
+}
+
+.md-list-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  flex-shrink: 0;
+}
+
+.md-list-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.md-list-headline {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--md-on-surface);
+}
+
+.md-list-supporting {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--md-on-surface-variant);
+}
+
+.md-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  line-height: 16px;
+  color: var(--md-primary);
+}
+
+/* ---------- Thanh cuộn ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--md-outline-variant);
+  border-radius: var(--md-shape-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

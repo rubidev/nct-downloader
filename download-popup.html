@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="downloadManagerPageTitle">NhacCuaTui - Quản Lý Tải Danh Sách</title>
+  <link rel="icon" type="image/png" href="assets/icon-48.png" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="download-popup.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <img class="header-logo" src="assets/icon-48.png" alt="" />
+      <div class="header-left">
+        <h1 id="album-title" data-i18n="popupTitle">NhacCuaTui Download Manager</h1>
+        <p id="album-subtitle" data-i18n="popupSubtitle">Tổng hợp danh sách bài hát sẵn sàng tải</p>
+      </div>
+      <div class="header-right">
+        <span id="selected-count" class="md-chip count-chip">0</span>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div class="controls-left">
+        <label class="select-all-label md-state">
+          <input type="checkbox" id="check-all" checked />
+          <span data-i18n="popupSelectAll">Chọn tất cả</span>
+        </label>
+      </div>
+
+      <div class="controls-right">
+        <label class="quality-field">
+          <span class="quality-field-label" data-i18n="popupQualityLabel">Chất lượng áp dụng:</span>
+          <select id="global-quality" class="quality-select">
+            <option value="lossless">Lossless (FLAC)</option>
+            <option value="320">320 kbps (HQ)</option>
+            <option value="128">128 kbps</option>
+          </select>
+        </label>
+        <button id="btn-copy-all" class="md-btn md-btn-outlined btn-copy-all" title="Copy link IDM">
+          <svg class="md-icon" viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+          <span data-i18n="btnCopyLinks">Copy links</span>
+        </button>
+        <button id="btn-download-all-lyrics" class="md-btn md-btn-tonal btn-bulk-lyrics" data-i18n-title="btnBulkDownloadLyricsTitle" title="Tải file lời (.lrc) cho các bài hát đã chọn">
+          <svg class="md-icon" viewBox="0 0 24 24"><path d="M14 17H4v2h10v-2zm6-8H4v2h16V9zM4 15h16v-2H4v2zM4 5v2h16V5H4z"/></svg>
+          <span data-i18n="btnBulkDownloadLyrics">Tải Lyric</span>
+        </button>
+        <button id="btn-start-download" class="md-btn md-btn-filled btn-download-selected">
+          <svg class="md-icon" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          <span data-i18n="btnStartDownload">Bắt đầu tải</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-check"></th>
+            <th class="col-idx">#</th>
+            <th class="col-thumb"></th>
+            <th data-i18n="popupColSong">Tên bài hát / Nghệ sĩ</th>
+            <th class="col-quality" data-i18n="popupColQuality">Chất lượng</th>
+            <th class="col-status" data-i18n="popupColStatus">Trạng thái</th>
+            <th class="col-action">&nbsp;</th>
+          </tr>
+        </thead>
+        <tbody id="song-table-body">
+          <!-- Rows will be injected by download-popup.js -->
+        </tbody>
+      </table>
+      <div id="empty-state" class="empty-state" style="display: none;" data-i18n="popupEmpty">
+        Không có dữ liệu bài hát nào để hiển thị.
+      </div>
+    </div>
+  </div>
+
+  <div id="popup-lyric-modal" class="nct-lyric-overlay" style="display: none;">
+    <div class="nct-lyric-box" role="dialog" aria-modal="true">
+      <div class="nct-lyric-header">
+        <div class="nct-lyric-title-wrap">
+          <h3 class="nct-lyric-title" id="modal-lyric-title">Lời bài hát</h3>
+          <p class="nct-lyric-artist" id="modal-lyric-artist">NhacCuaTui</p>
+        </div>
+        <button type="button" id="btn-close-modal" class="md-icon-btn nct-lyric-close" title="Đóng">
+          <svg class="md-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="nct-lyric-tabs">
+        <button type="button" class="nct-lyric-tab-btn active" id="modal-tab-lrc" data-i18n="lyricTabLrc">Lời đồng bộ (.lrc)</button>
+        <button type="button" class="nct-lyric-tab-btn" id="modal-tab-plain" data-i18n="lyricTabPlain">Văn bản (.txt)</button>
+      </div>
+      <div class="nct-lyric-body" id="modal-lyric-body">
+        <div class="nct-lyric-loading">
+          <span>Đang tải lời bài hát...</span>
+        </div>
+      </div>
+      <div class="nct-lyric-footer" id="modal-lyric-footer" style="display: none;">
+        <button type="button" class="md-btn md-btn-text nct-lyric-btn secondary" id="modal-btn-copy" data-i18n="lyricCopy">Sao chép lời</button>
+        <div class="nct-lyric-btn-group">
+          <button type="button" class="md-btn md-btn-tonal nct-lyric-btn secondary" id="modal-btn-dl-lrc" data-i18n="actionDownloadLrc">Tải .LRC</button>
+          <button type="button" class="md-btn md-btn-filled nct-lyric-btn primary" id="modal-btn-dl-txt" data-i18n="actionDownloadTxt">Tải .TXT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="download-popup.js"></script>
+</body>
+
+</html>

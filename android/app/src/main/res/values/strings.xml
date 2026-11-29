@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NCT Downloader</string>
+    <string name="menu_about">saigon.pro</string>
+    <string name="menu_full_meta">Write full song metadata</string>
+    <string name="menu_auto_lrc">Also save lyrics (.lrc)</string>
+    <string name="menu_downloads">Open downloads</string>
+    <string name="menu_home">NCT home</string>
+    <string name="menu_reload">Reload page</string>
+    <string name="saved_to">Saved: %1$s</string>
+    <string name="save_folder_hint">Files are saved in Download/NCT Downloader</string>
+    <string name="fallback_download">Downloading with Android download manager: %1$s</string>
+    <string name="confirm_ok">Download</string>
+    <string name="confirm_cancel">Cancel</string>
+    <string name="permission_needed">Storage permission is needed to save music to the Download folder.</string>
+    <string name="unsupported_title">Device not supported</string>
+    <string name="unsupported_old_android">NhacCuaTui needs a modern embedded browser (WebView), but Android %1$s only has WebView version %2$s, which cannot be updated. Please use Android 5.0 or newer.</string>
+    <string name="unsupported_update_webview">The embedded browser (Android System WebView) on this device is version %1$s, too old for NhacCuaTui (80 or newer is required). Please update Android System WebView and reopen the app.</string>
+    <string name="unsupported_no_webview">No embedded browser (Android System WebView) was found on this device.</string>
+    <string name="unsupported_update_button">Update WebView</string>
+    <string name="storage_unavailable">No storage available to save files (no SD card / shared storage mounted).</string>
+</resources>

@@ -1,0 +1,819 @@
+/* ========================================================
+   NCT Downloader — Giao diện chèn vào trang NhacCuaTui
+   Material 3 (Chrome style), tự đổi sáng / tối theo hệ điều hành.
+   Biến màu đặt tên riêng (--n-*) và chỉ áp dụng trong phạm vi
+   phần tử của extension để không ảnh hưởng CSS của trang.
+   ======================================================== */
+
+.nct-download-btn,
+.nct-album-download-btn,
+.nct-main-download-btn,
+.nct-toast-container,
+.nct-quality-dropdown,
+.nct-lyric-overlay {
+  --n-primary: #0b57d0;
+  --n-on-primary: #ffffff;
+  --n-primary-container: #d3e3fd;
+  --n-on-primary-container: #041e49;
+  --n-secondary-container: #c2e7ff;
+  --n-on-secondary-container: #001d35;
+  --n-tertiary: #146c2e;
+  --n-tertiary-container: #c4eed0;
+  --n-on-tertiary-container: #072711;
+  --n-error: #b3261e;
+  --n-error-container: #f9dedc;
+  --n-on-error-container: #410e0b;
+  --n-surface: #ffffff;
+  --n-surface-container: #f0f4f9;
+  --n-surface-container-high: #e9eef6;
+  --n-surface-container-highest: #dde3ea;
+  --n-on-surface: #1f1f1f;
+  --n-on-surface-variant: #444746;
+  --n-outline: #747775;
+  --n-outline-variant: #c4c7c5;
+  --n-inverse-surface: #303030;
+  --n-inverse-on-surface: #f2f2f2;
+  --n-inverse-primary: #a8c7fa;
+  --n-scrim: rgba(0, 0, 0, 0.4);
+  --n-elev-2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --n-elev-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --n-font: 'Google Sans Text', 'Google Sans', 'Segoe UI Variable Text', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --n-font-display: 'Google Sans', 'Segoe UI Variable Display', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --n-font-mono: 'Google Sans Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+  --n-motion: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .nct-download-btn,
+  .nct-album-download-btn,
+  .nct-main-download-btn,
+  .nct-toast-container,
+  .nct-quality-dropdown,
+  .nct-lyric-overlay {
+    --n-primary: #a8c7fa;
+    --n-on-primary: #062e6f;
+    --n-primary-container: #0842a0;
+    --n-on-primary-container: #d3e3fd;
+    --n-secondary-container: #004a77;
+    --n-on-secondary-container: #c2e7ff;
+    --n-tertiary: #6dd58c;
+    --n-tertiary-container: #0f5223;
+    --n-on-tertiary-container: #c4eed0;
+    --n-error: #f2b8b5;
+    --n-error-container: #8c1d18;
+    --n-on-error-container: #f9dedc;
+    --n-surface: #1f1f1f;
+    --n-surface-container: #282a2c;
+    --n-surface-container-high: #2f3133;
+    --n-surface-container-highest: #37393b;
+    --n-on-surface: #e3e3e3;
+    --n-on-surface-variant: #c4c7c5;
+    --n-outline: #8e918f;
+    --n-outline-variant: #444746;
+    --n-inverse-surface: #e3e3e3;
+    --n-inverse-on-surface: #303030;
+    --n-inverse-primary: #0b57d0;
+    --n-scrim: rgba(0, 0, 0, 0.6);
+  }
+}
+
+.nct-quality-dropdown *,
+.nct-lyric-overlay *,
+.nct-toast-container * {
+  box-sizing: border-box;
+}
+
+/* ========================================================
+   NÚT TRÊN TRANG
+   ======================================================== */
+
+/* Nút tải nhỏ trong danh sách & thanh player: icon button tonal */
+.nct-download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  margin: 0 4px 0 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--n-secondary-container);
+  color: var(--n-on-secondary-container);
+  cursor: pointer;
+  overflow: hidden;
+  vertical-align: middle;
+  transition: box-shadow 0.2s var(--n-motion), border-radius 0.2s var(--n-motion);
+}
+
+.nct-download-btn::after,
+.nct-album-download-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s var(--n-motion);
+}
+
+.nct-download-btn:hover::after,
+.nct-album-download-btn:hover::after {
+  opacity: 0.08;
+}
+
+.nct-download-btn:active::after,
+.nct-album-download-btn:active::after {
+  opacity: 0.12;
+}
+
+.nct-download-btn:hover {
+  box-shadow: var(--n-elev-2);
+}
+
+.nct-download-btn.active-dropdown {
+  border-radius: 10px;
+  background: var(--n-primary);
+  color: var(--n-on-primary);
+}
+
+.nct-download-btn:focus-visible,
+.nct-album-download-btn:focus-visible {
+  outline: 2px solid var(--n-primary);
+  outline-offset: 2px;
+}
+
+.nct-download-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.nct-download-btn.downloading {
+  pointer-events: none;
+  animation: nct-breathe 1.2s var(--n-motion) infinite alternate;
+}
+
+@keyframes nct-breathe {
+  to { opacity: 0.55; }
+}
+
+.nct-player-download-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0 10px;
+}
+
+.nct-player-download-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Nút tải cả album / playlist: filled button */
+.nct-album-download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-left: 10px;
+  padding: 0 24px 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--n-primary);
+  color: var(--n-on-primary) !important;
+  font-family: var(--n-font);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  overflow: hidden;
+  vertical-align: middle;
+  transition: box-shadow 0.2s var(--n-motion);
+}
+
+.nct-album-download-btn:hover {
+  box-shadow: var(--n-elev-2);
+}
+
+.nct-album-download-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Nút "Tải về" gốc của NCT đã được extension tiếp quản: thêm chấm báo hiệu */
+.nct-main-download-btn {
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.nct-main-download-btn .play-btn {
+  position: relative !important;
+  cursor: pointer !important;
+}
+
+.nct-main-download-btn .play-btn::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--n-primary);
+  box-shadow: 0 0 0 2px var(--n-surface);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ========================================================
+   SNACKBAR (toast)
+   ======================================================== */
+.nct-toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: 104px;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.nct-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 12px 20px 12px 16px;
+  border-radius: 4px;
+  background: var(--n-inverse-surface);
+  color: var(--n-inverse-on-surface);
+  box-shadow: var(--n-elev-3);
+  font-family: var(--n-font);
+  font-size: 14px;
+  line-height: 20px;
+  word-break: break-word;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition: opacity 0.25s var(--n-motion), transform 0.3s var(--n-motion);
+}
+
+.nct-toast.show {
+  opacity: 1;
+  transform: none;
+}
+
+.nct-toast.hide {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.nct-toast svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.nct-toast.success svg {
+  fill: #6dd58c;
+}
+
+.nct-toast.error svg {
+  fill: #f2b8b5;
+}
+
+.nct-toast.info svg {
+  fill: var(--n-inverse-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  .nct-toast.success svg { fill: #146c2e; }
+  .nct-toast.error svg { fill: #b3261e; }
+}
+
+/* ========================================================
+   MENU CHỌN CHẤT LƯỢNG
+   ======================================================== */
+.nct-quality-dropdown {
+  position: fixed;
+  z-index: 2147483000;
+  width: 280px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 8px 0;
+  border-radius: 16px;
+  background: var(--n-surface-container);
+  color: var(--n-on-surface);
+  box-shadow: var(--n-elev-2);
+  font-family: var(--n-font);
+  font-size: 14px;
+  line-height: 20px;
+  transform-origin: top center;
+  animation: nct-menu-in 0.22s var(--n-motion);
+}
+
+@keyframes nct-menu-in {
+  from { opacity: 0; transform: scaleY(0.92) translateY(-4px); }
+}
+
+.nct-qd-header {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--n-outline-variant);
+}
+
+.nct-qd-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--n-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nct-qd-artist {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--n-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nct-qd-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--n-on-surface-variant);
+}
+
+/* Circular progress M3 */
+.nct-qd-spinner {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 3px solid var(--n-primary-container);
+  border-top-color: var(--n-primary);
+  animation: nct-spin 0.9s linear infinite;
+}
+
+@keyframes nct-spin {
+  to { transform: rotate(360deg); }
+}
+
+.nct-qd-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.nct-qd-item-wrap {
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+}
+
+.nct-qd-item {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 48px;
+  padding: 0 12px 0 16px;
+  border: none;
+  background: transparent;
+  color: var(--n-on-surface);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.nct-qd-item::after,
+.nct-qd-copy-btn::after,
+.nct-qd-lyric-btn::after,
+.nct-lyric-close::after,
+.nct-lyric-tab-btn::after,
+.nct-lyric-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s var(--n-motion);
+}
+
+.nct-qd-item:hover::after,
+.nct-qd-copy-btn:hover::after,
+.nct-qd-lyric-btn:hover::after,
+.nct-lyric-close:hover::after,
+.nct-lyric-tab-btn:hover::after,
+.nct-lyric-btn:hover::after {
+  opacity: 0.08;
+}
+
+.nct-qd-item:active::after,
+.nct-qd-lyric-btn:active::after,
+.nct-lyric-btn:active::after {
+  opacity: 0.12;
+}
+
+.nct-qd-item-left,
+.nct-qd-labels {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nct-qd-qname {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nct-qd-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  background: var(--n-surface-container-highest);
+  color: var(--n-on-surface-variant);
+}
+
+.nct-qd-badge.q-lossless {
+  background: var(--n-tertiary-container);
+  color: var(--n-on-tertiary-container);
+}
+
+.nct-qd-badge.q-320 {
+  background: var(--n-primary-container);
+  color: var(--n-on-primary-container);
+}
+
+.nct-qd-item-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nct-qd-size {
+  font-family: var(--n-font-mono);
+  font-size: 12px;
+  color: var(--n-on-surface-variant);
+}
+
+.nct-qd-dl-icon {
+  width: 20px;
+  height: 20px;
+  fill: var(--n-on-surface-variant);
+  transition: fill 0.15s var(--n-motion);
+}
+
+.nct-qd-item:hover .nct-qd-dl-icon {
+  fill: var(--n-primary);
+}
+
+.nct-qd-copy-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--n-on-surface-variant);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.nct-qd-copy-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.nct-qd-copy-btn.copied {
+  color: var(--n-tertiary);
+}
+
+.nct-qd-empty,
+.nct-qd-error {
+  display: block;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--n-on-surface-variant);
+}
+
+.nct-qd-error {
+  color: var(--n-error);
+}
+
+.nct-qd-section-divider {
+  height: 1px;
+  margin: 8px 0;
+  background: var(--n-outline-variant);
+}
+
+.nct-qd-section-title {
+  padding: 4px 16px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--n-primary);
+}
+
+.nct-qd-lyric-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.nct-qd-lyric-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 16px;
+  border: none;
+  background: transparent;
+  color: var(--n-on-surface);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.nct-qd-lyric-btn .nct-qd-badge {
+  min-width: 44px;
+  justify-content: center;
+}
+
+.nct-qd-badge.q-lyric {
+  background: var(--n-secondary-container);
+  color: var(--n-on-secondary-container);
+}
+
+.nct-qd-lyric-label {
+  font-size: 14px;
+}
+
+/* ========================================================
+   DIALOG LỜI BÀI HÁT
+   ======================================================== */
+.nct-lyric-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--n-scrim);
+  font-family: var(--n-font);
+  animation: nct-fade 0.2s var(--n-motion);
+}
+
+@keyframes nct-fade {
+  from { opacity: 0; }
+}
+
+.nct-lyric-box {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: min(720px, 90vh);
+  border-radius: 28px;
+  background: var(--n-surface-container-high);
+  color: var(--n-on-surface);
+  box-shadow: var(--n-elev-3);
+  overflow: hidden;
+  animation: nct-rise 0.28s var(--n-motion);
+}
+
+@keyframes nct-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+.nct-lyric-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 16px 8px 24px;
+}
+
+.nct-lyric-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.nct-lyric-title {
+  margin: 0;
+  font-family: var(--n-font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 28px;
+  color: var(--n-on-surface);
+}
+
+.nct-lyric-artist {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--n-on-surface-variant);
+}
+
+.nct-lyric-close {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--n-on-surface-variant);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.nct-lyric-close svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.nct-lyric-tabs {
+  display: flex;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--n-outline-variant);
+}
+
+.nct-lyric-tab-btn {
+  position: relative;
+  flex: 1;
+  height: 48px;
+  border: none;
+  background: transparent;
+  color: var(--n-on-surface-variant);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.nct-lyric-tab-btn.active {
+  color: var(--n-primary);
+}
+
+.nct-lyric-tab-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 64px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--n-primary);
+  transform: translateX(-50%);
+}
+
+.nct-lyric-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px;
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--n-on-surface);
+}
+
+.nct-lrc-row {
+  display: flex;
+  gap: 14px;
+  padding: 2px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+}
+
+.nct-lrc-row:hover {
+  background: var(--n-surface-container-highest);
+}
+
+.nct-lrc-time {
+  flex-shrink: 0;
+  min-width: 64px;
+  font-family: var(--n-font-mono);
+  font-size: 12px;
+  color: var(--n-primary);
+}
+
+.nct-lrc-text {
+  flex: 1;
+}
+
+.nct-plain-text {
+  white-space: pre-wrap;
+}
+
+.nct-lyric-loading,
+.nct-lyric-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 0;
+  text-align: center;
+  color: var(--n-on-surface-variant);
+}
+
+.nct-lyric-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 24px 20px;
+}
+
+.nct-lyric-btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.nct-lyric-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.nct-lyric-btn.secondary {
+  background: var(--n-secondary-container);
+  color: var(--n-on-secondary-container);
+}
+
+.nct-lyric-btn.btn-copy-lyric {
+  background: transparent;
+  color: var(--n-primary);
+  padding: 0 12px;
+}
+
+.nct-lyric-btn.primary {
+  background: var(--n-primary);
+  color: var(--n-on-primary);
+}
+
+.nct-lyric-btn.copied {
+  background: var(--n-tertiary-container);
+  color: var(--n-on-tertiary-container);
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 5.0+: Material, màu xanh Google giống extension -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.DarkActionBar">
+        <item name="android:colorPrimary">#0b57d0</item>
+        <item name="android:colorPrimaryDark">#0842a0</item>
+        <item name="android:colorAccent">#0b57d0</item>
+    </style>
+</resources>

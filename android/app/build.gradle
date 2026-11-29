@@ -1,0 +1,128 @@
+import groovy.json.JsonOutput
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'pro.saigon.nctdownloader'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'pro.saigon.nctdownloader'
+        minSdk 19
+        targetSdk 34
+        versionCode 2
+        versionName '1.1.0'
+    }
+
+    // modern: WebView hệ thống (Android 5.0+, ~75 KB)
+    // legacy: GeckoView 115 Lite nhúng trong app (chạy được trên Android 4.4, ~57 MB)
+    flavorDimensions 'engine'
+    productFlavors {
+        modern {
+            dimension 'engine'
+        }
+        legacy {
+            dimension 'engine'
+            versionNameSuffix '-legacy'
+            multiDexEnabled true
+            // Điện thoại Android 4.4 thật là ARM; build thử trên máy ảo x86: -PlegacyAbi=x86
+            ndk { abiFilters((findProperty('legacyAbi') ?: 'armeabi-v7a').split(',')) }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Bản release build ra CHƯA KÝ (app-*-release-unsigned.apk); ký bằng khóa phát hành riêng:
+            //   powershell -File android/tools/sign-release.ps1
+            // (mật khẩu chỉ nhập trong terminal, không lưu trong mã nguồn)
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    packagingOptions {
+        jniLibs { useLegacyPackaging true }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += ["$buildDir/generated/nctWeb"]
+        }
+        legacy {
+            assets.srcDirs += ["$buildDir/generated/nctLegacy"]
+        }
+    }
+}
+
+dependencies {
+    // GeckoView Lite 115 ESR: bản cuối khai báo minSdk 16 (geckoview-omni luôn yêu cầu 21)
+    legacyImplementation 'org.mozilla.geckoview:geckoview:115.0.20230726201356'
+    legacyImplementation 'androidx.multidex:multidex:2.0.1'
+}
+
+// ---------- Code dùng chung lấy từ extension (thư mục cha của android/) ----------
+def extensionDir = rootProject.file('..')
+def webOut = file("$buildDir/generated/nctWeb/ext")
+
+// Bản modern: MainActivity tự ghép các file này rồi chèn vào WebView
+tasks.register('copyExtensionWeb', Copy) {
+    from(extensionDir) {
+        include 'injected.js', 'tagger.js', 'content.js', 'content.css'
+    }
+    // aapt bỏ qua thư mục bắt đầu bằng "_" → đổi _locales thành locales
+    from(new File(extensionDir, '_locales')) {
+        include '*/messages.json'
+        into 'locales'
+    }
+    into webOut
+}
+
+// Bản legacy: ghép sẵn bundle.js cho content script của WebExtension trong GeckoView
+def legacyOut = file("$buildDir/generated/nctLegacy/legacy-ext")
+def legacySrc = file('src/legacy/ext')
+def shimFile = file('src/main/assets/app-shim.js')
+
+tasks.register('buildLegacyExt') {
+    inputs.files(fileTree(extensionDir) { include 'injected.js', 'tagger.js', 'content.js', 'content.css', '_locales/*/messages.json' })
+    inputs.files(fileTree(legacySrc), shimFile)
+    outputs.dir(legacyOut)
+    doLast {
+        def read = { File f -> f.getText('UTF-8') }
+        def ext = { String p -> read(new File(extensionDir, p)) }
+        def content = ext('content.js').replaceFirst(/(?m)^new NctDownloader\(\)\s*$/, '__nctContent = new NctDownloader()')
+        def sb = new StringBuilder()
+        sb << '// Tự sinh bởi Gradle (buildLegacyExt) — đừng sửa tay.\n'
+        sb << '(function (__realBrowser) {\n'
+        sb << 'if (window.__nctAppLoaded) return; window.__nctAppLoaded = true;\n'
+        sb << "var __NCT_LANG = /^vi/i.test(navigator.language || '') ? 'vi' : 'en';\n"
+        sb << 'var __NCT_MESSAGES = __NCT_LANG === "vi" ? ' << ext('_locales/vi/messages.json') << ' : ' << ext('_locales/en/messages.json') << ';\n'
+        sb << 'var __NCT_CSS = ' << JsonOutput.toJson(ext('content.css')) << ';\n'
+        sb << 'var __NCT_TOKEN = "gecko";\n'
+        sb << 'var __NCT_VERSION = ' << JsonOutput.toJson(android.defaultConfig.versionName + '-legacy') << ';\n'
+        sb << read(new File(legacySrc, 'gecko-bridge.js')) << '\n;\n'
+        // tagger.js gán vào module.exports khi có biến module → giữ NctTagger trong closure
+        sb << 'var module = { exports: {} };\n' << ext('tagger.js') << '\n;\nvar NctTagger = module.exports;\n'
+        sb << read(shimFile) << '\n;\n'
+        sb << content << '\n;\n'
+        sb << '__nctAppStart();\n'
+        sb << '})(browser);\n'
+        legacyOut.mkdirs()
+        new File(legacyOut, 'bundle.js').setText(sb.toString(), 'UTF-8')
+        new File(legacyOut, 'manifest.json').setText(read(new File(legacySrc, 'manifest.json')), 'UTF-8')
+        new File(legacyOut, 'injected.js').setText(ext('injected.js'), 'UTF-8')
+    }
+}
+
+preBuild.dependsOn 'copyExtensionWeb', 'buildLegacyExt'

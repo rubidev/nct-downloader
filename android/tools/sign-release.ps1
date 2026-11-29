@@ -1,0 +1,66 @@
+# Ký APK phát hành của NCT Downloader bằng khóa riêng.
+# - Lần đầu: tạo keystore (RSA 2048, hạn 30 năm). CẤT GIỮ file .jks + mật khẩu: mất là không phát hành
+#   bản cập nhật được (người dùng sẽ phải gỡ app cũ).
+# - Mật khẩu chỉ nhập ở đây, chỉ tồn tại trong tiến trình này (biến môi trường tạm), không ghi ra file.
+#
+# Chạy:  powershell -ExecutionPolicy Bypass -File android\tools\sign-release.ps1
+
+$ErrorActionPreference = 'Stop'
+$root      = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)          # thư mục extension
+$android   = Join-Path $root 'android'
+$build     = Join-Path $env:LOCALAPPDATA 'nct-build'
+$keytool   = Join-Path $build 'jdk17\bin\keytool.exe'
+$apksigner = Join-Path $build 'sdk\build-tools\35.0.0\apksigner.bat'
+$env:JAVA_HOME = Join-Path $build 'jdk17'
+$keystore  = Join-Path $build 'keys\nct-release.jks'
+$alias     = 'nct-downloader'
+$version   = '1.1.0'
+
+function Read-Password([string]$prompt) {
+    $s = Read-Host -AsSecureString $prompt
+    $b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)
+    try { [Runtime.InteropServices.Marshal]::PtrToStringBSTR($b) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
+}
+
+$isNew = -not (Test-Path $keystore)
+if ($isNew) {
+    Write-Host "Chua co khoa ky -> tao moi tai: $keystore" -ForegroundColor Cyan
+    $p1 = Read-Password 'Dat mat khau cho khoa ky (toi thieu 6 ky tu)'
+    $p2 = Read-Password 'Nhap lai mat khau'
+    if ($p1 -ne $p2) { throw 'Hai lan nhap mat khau khong khop.' }
+    if ($p1.Length -lt 6) { throw 'Mat khau phai co it nhat 6 ky tu.' }
+    $env:NCT_KS_PASS = $p1
+    New-Item -ItemType Directory -Force (Split-Path $keystore) | Out-Null
+    & $keytool -genkeypair -keystore $keystore -storetype PKCS12 -alias $alias `
+        -keyalg RSA -keysize 2048 -validity 10950 `
+        -dname 'CN=NCT Downloader, O=saigon.pro, C=VN' `
+        -storepass:env NCT_KS_PASS -keypass:env NCT_KS_PASS
+    if ($LASTEXITCODE -ne 0) { throw 'Tao khoa that bai.' }
+} else {
+    Write-Host "Dung khoa ky co san: $keystore" -ForegroundColor Cyan
+    $env:NCT_KS_PASS = Read-Password 'Mat khau khoa ky'
+}
+
+try {
+    $jobs = @(
+        @{ in = 'app\build\outputs\apk\modern\release\app-modern-release-unsigned.apk'; out = "NCT-Downloader-$version.apk" },
+        @{ in = 'app\build\outputs\apk\legacy\release\app-legacy-release-unsigned.apk'; out = "NCT-Downloader-$version-legacy.apk" }
+    )
+    foreach ($j in $jobs) {
+        $src = Join-Path $android $j.in
+        $dst = Join-Path $android $j.out
+        if (-not (Test-Path $src)) { throw "Khong thay $src - hay build release truoc." }
+        & $apksigner sign --ks $keystore --ks-key-alias $alias --ks-pass env:NCT_KS_PASS --key-pass env:NCT_KS_PASS --out $dst $src
+        if ($LASTEXITCODE -ne 0) { throw "Ky that bai: $($j.out)" }
+        Write-Host "Da ky: $dst" -ForegroundColor Green
+    }
+} finally {
+    Remove-Item Env:NCT_KS_PASS -ErrorAction SilentlyContinue
+}
+
+if ($isNew) {
+    Write-Host ''
+    Write-Host 'QUAN TRONG: sao luu file khoa va mat khau o noi an toan:' -ForegroundColor Yellow
+    Write-Host "  $keystore" -ForegroundColor Yellow
+}
+Write-Host 'Xong.' -ForegroundColor Green

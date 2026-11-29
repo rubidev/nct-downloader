@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mặc định chặn http; chỉ cho phép http với tên miền NCT
+     (NCT chuyển hướng qua http://vinapay.nct.vn để nhận diện thuê bao nhà mạng). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">nct.vn</domain>
+        <domain includeSubdomains="true">nhaccuatui.com</domain>
+    </domain-config>
+</network-security-config>

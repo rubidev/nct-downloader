@@ -1,0 +1,23 @@
+# Build Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+
+# APK đi kèm GitHub Releases, không đưa vào git
+*.apk
+*.aab
+
+# Khóa ký — tuyệt đối không commit
+*.jks
+*.keystore
+
+# Node / công cụ
+node_modules/
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
