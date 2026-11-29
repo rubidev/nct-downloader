@@ -13,7 +13,8 @@ dưới dạng **app Android** và **extension cho trình duyệt** (Chrome, Edg
 | Bản | Dành cho | Dung lượng | Tải |
 |---|---|---|---|
 | **App Android** | Android 5.0 trở lên | ~0,1 MB | [NCT-Downloader-1.1.0.apk](https://github.com/rubidev/nct-downloader/releases/download/v1.1.0/NCT-Downloader-1.1.0.apk) |
-| **App Android (legacy)** | Android 4.4 KitKat | ~58 MB | [NCT-Downloader-1.1.0-legacy.apk](https://github.com/rubidev/nct-downloader/releases/download/v1.1.0/NCT-Downloader-1.1.0-legacy.apk) |
+| **App Android (legacy)** | Android 4.4 KitKat, chip ARM (đa số máy) | ~58 MB | [NCT-Downloader-1.1.0-legacy.apk](https://github.com/rubidev/nct-downloader/releases/download/v1.1.0/NCT-Downloader-1.1.0-legacy.apk) |
+| **App Android (legacy x86)** | Android 4.4, chip Intel x86 (vd Asus Zenfone 4/5/6) | ~70 MB | [NCT-Downloader-1.1.0-legacy-x86.apk](https://github.com/rubidev/nct-downloader/releases/download/v1.1.0/NCT-Downloader-1.1.0-legacy-x86.apk) |
 | **Extension trình duyệt** | Chrome / Edge / Brave / Cốc Cốc / Opera | ~0,2 MB | [NCT-Downloader-extension-1.1.0.zip](https://github.com/rubidev/nct-downloader/releases/download/v1.1.0/NCT-Downloader-extension-1.1.0.zip) |
 
 Tất cả bản phát hành: <https://github.com/rubidev/nct-downloader/releases>

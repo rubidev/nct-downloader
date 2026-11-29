@@ -4,6 +4,11 @@
 # - Mật khẩu chỉ nhập ở đây, chỉ tồn tại trong tiến trình này (biến môi trường tạm), không ghi ra file.
 #
 # Chạy:  powershell -ExecutionPolicy Bypass -File android\tools\sign-release.ps1
+#        (mặc định ký modern + legacy; chỉ ký bản x86:  ... -Targets legacy-x86)
+#        Bản x86 build bằng: gradlew assembleLegacyRelease -PlegacyAbi=x86, rồi chép
+#        app-legacy-release-unsigned.apk sang app\build\outputs\apk\legacy-x86\app-legacy-x86-release-unsigned.apk
+
+param([string[]]$Targets = @('modern', 'legacy'))
 
 $ErrorActionPreference = 'Stop'
 $root      = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)          # thư mục extension
@@ -54,10 +59,15 @@ if ($isNew) {
 }
 
 try {
-    $jobs = @(
-        @{ in = 'app\build\outputs\apk\modern\release\app-modern-release-unsigned.apk'; out = "NCT-Downloader-$version.apk" },
-        @{ in = 'app\build\outputs\apk\legacy\release\app-legacy-release-unsigned.apk'; out = "NCT-Downloader-$version-legacy.apk" }
-    )
+    $all = @{
+        'modern'     = @{ in = 'app\build\outputs\apk\modern\release\app-modern-release-unsigned.apk'; out = "NCT-Downloader-$version.apk" }
+        'legacy'     = @{ in = 'app\build\outputs\apk\legacy\release\app-legacy-release-unsigned.apk'; out = "NCT-Downloader-$version-legacy.apk" }
+        'legacy-x86' = @{ in = 'app\build\outputs\apk\legacy-x86\app-legacy-x86-release-unsigned.apk'; out = "NCT-Downloader-$version-legacy-x86.apk" }
+    }
+    $jobs = foreach ($t in $Targets) {
+        if (-not $all.ContainsKey($t)) { throw "Target khong hop le: $t (modern | legacy | legacy-x86)" }
+        $all[$t]
+    }
     foreach ($j in $jobs) {
         $src = Join-Path $android $j.in
         $dst = Join-Path $android $j.out
