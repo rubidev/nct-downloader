@@ -9,6 +9,7 @@ android/.idea/
 # APK đi kèm GitHub Releases, không đưa vào git
 *.apk
 *.aab
+*.idsig
 
 # Khóa ký — tuyệt đối không commit
 *.jks
