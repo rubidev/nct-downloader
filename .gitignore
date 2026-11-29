@@ -21,3 +21,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Công cụ ký APK cục bộ (JDK + apksigner), không đưa lên git
+.signing-tools/

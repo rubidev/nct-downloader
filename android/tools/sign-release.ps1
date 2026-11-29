@@ -9,9 +9,21 @@ $ErrorActionPreference = 'Stop'
 $root      = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)          # thư mục extension
 $android   = Join-Path $root 'android'
 $build     = Join-Path $env:LOCALAPPDATA 'nct-build'
-$keytool   = Join-Path $build 'jdk17\bin\keytool.exe'
-$apksigner = Join-Path $build 'sdk\build-tools\35.0.0\apksigner.bat'
-$env:JAVA_HOME = Join-Path $build 'jdk17'
+# Công cụ: ưu tiên thư mục .signing-tools trong dự án (JDK + apksigner.jar), sau đó tới bộ build trong LOCALAPPDATA
+$tools     = Join-Path $root '.signing-tools'
+if (Test-Path (Join-Path $tools 'jdk17\bin\keytool.exe')) {
+    $jdk = Join-Path $tools 'jdk17'
+    $apksignerJar = Join-Path $tools 'apksigner.jar'
+} else {
+    $jdk = Join-Path $build 'jdk17'
+    $apksignerJar = Join-Path $build 'sdk\build-tools\35.0.0\lib\apksigner.jar'
+}
+$keytool   = Join-Path $jdk 'bin\keytool.exe'
+$java      = Join-Path $jdk 'bin\java.exe'
+foreach ($p in @($keytool, $java, $apksignerJar)) {
+    if (-not (Test-Path $p)) { throw "Khong tim thay cong cu: $p" }
+}
+$env:JAVA_HOME = $jdk
 $keystore  = Join-Path $build 'keys\nct-release.jks'
 $alias     = 'nct-downloader'
 $version   = '1.1.0'
@@ -50,7 +62,7 @@ try {
         $src = Join-Path $android $j.in
         $dst = Join-Path $android $j.out
         if (-not (Test-Path $src)) { throw "Khong thay $src - hay build release truoc." }
-        & $apksigner sign --ks $keystore --ks-key-alias $alias --ks-pass env:NCT_KS_PASS --key-pass env:NCT_KS_PASS --out $dst $src
+        & $java -jar $apksignerJar sign --ks $keystore --ks-key-alias $alias --ks-pass env:NCT_KS_PASS --key-pass env:NCT_KS_PASS --out $dst $src
         if ($LASTEXITCODE -ne 0) { throw "Ky that bai: $($j.out)" }
         Write-Host "Da ky: $dst" -ForegroundColor Green
     }
